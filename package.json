@@ -2,8 +2,8 @@
   "name": "lobsterai",
   "private": true,
   "author": {
-    "name": "LobsterAI",
-    "email": "lobsterai.project@rd.netease.com"
+    "name": "思邈之虾",
+    "email": "contact@simiaozhixia.app"
   },
   "license": "MIT",
   "version": "2026.4.3",
@@ -124,6 +124,7 @@
     "@reduxjs/toolkit": "^2.2.1",
     "@types/uuid": "^10.0.0",
     "@wecom/wecom-aibot-sdk": "^0.1.0",
+    "axios": "^1.14.0",
     "better-sqlite3": "^12.8.0",
     "bufferutil": "^4.1.0",
     "cheerio": "^1.2.0",

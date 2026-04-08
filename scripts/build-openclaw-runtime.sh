@@ -68,6 +68,19 @@ need_cmd npm
 need_cmd pnpm
 need_cmd tar
 
+hash_sha256() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum | cut -d' ' -f1
+    return
+  fi
+  if command -v shasum >/dev/null 2>&1; then
+    shasum -a 256 | cut -d' ' -f1
+    return
+  fi
+  echo "Missing required command: sha256sum or shasum" >&2
+  exit 1
+}
+
 if [[ ! -d "$OPENCLAW_SRC" ]]; then
   echo "OPENCLAW_SRC does not exist: $OPENCLAW_SRC" >&2
   exit 1
@@ -95,7 +108,7 @@ READVER
 PATCHES_DIR="$ELECTRON_ROOT/scripts/patches/$DESIRED_VERSION"
 PATCH_HASH=""
 if [[ -d "$PATCHES_DIR" ]]; then
-  PATCH_HASH=$(cat "$PATCHES_DIR"/*.patch 2>/dev/null | sha256sum | cut -d' ' -f1)
+  PATCH_HASH=$(cat "$PATCHES_DIR"/*.patch 2>/dev/null | hash_sha256)
 fi
 
 if [[ -n "$DESIRED_VERSION" && "${OPENCLAW_FORCE_BUILD:-}" != "1" ]]; then

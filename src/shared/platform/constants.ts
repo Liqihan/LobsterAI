@@ -87,7 +87,7 @@ const DEFINITIONS = [
   },
   {
     id: 'netease-bee',
-    label: 'NetEase Bee',
+    label: '思邈之虾 Bee',
     region: 'china',
     channel: 'netease-bee',
     channelAliases: [],
